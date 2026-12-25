@@ -34,7 +34,7 @@ Form backend for static sites on Catalyst by Zoho. One Advanced I/O function, tw
 - Keep a unique column in `RateLimits`: the counter depends on it.
 - ZCQL `=` ignores upper and lower case, a unique column does not. Form IDs are lower case, and the other keys are lower-case hex.
 - Catalyst adds the caller's address at the end of `x-forwarded-for`. Everything before it can be forged.
-- A SELECT returns at most 300 rows. The export pages by `ROWID`, which is not in insertion order, so it reads only a period that ended a minute ago.
+- A SELECT returns at most 300 rows by default. The export pages by `ROWID`, which is not in insertion order, so it reads only a period that ended a minute ago.
 - Numbers come back as text. `ROWID` is too long for a JavaScript number.
 - Do not set CORS headers in the function. Authorized Domains in the console does that.
 - The functions folder in `catalyst.json` is set with `source`.
@@ -50,3 +50,7 @@ Form backend for static sites on Catalyst by Zoho. One Advanced I/O function, tw
 - Every CSV cell goes through `cell()`.
 - The spam trap and a repeated waitlist address get the normal answer.
 - Export and cleanup need the owner key. Never log the key, answers or addresses.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).

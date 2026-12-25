@@ -195,7 +195,7 @@ The function adds one to a counter and then compares the number that came back. 
 - **A page with `Referrer-Policy: no-referrer` is refused.** Browsers then send `Origin: null`.
 - **The export has a `'` in front of some answers.** That keeps a spreadsheet from running `=...` as a formula. Some spreadsheets show the character. If another program reads the file, remove it there. Do not trust an export again after a spreadsheet has saved it.
 - **A waitlist answer does not say whether an address was there already.** With `notify: true`, the time it takes can give a hint. Nobody confirms the address either: anyone can enter anyone's email.
-- **A large export can take too long.** The function has [30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/functions/advanced-io/). Use `since`.
+- **A large export can take too long.** The function has [30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/functions/advanced-io/) by default. Use `since`.
 - **There is no delete button.** If someone asks you to remove their data, delete the row in Data Store.
 
 ## When not to use this
