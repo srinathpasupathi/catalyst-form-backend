@@ -100,6 +100,8 @@ Git ignores the copy, because it holds your key.
 
 ### 5. Deploy
 
+The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
+
 ```bash
 npm install -g zcatalyst-cli
 catalyst login
@@ -108,7 +110,7 @@ catalyst init --org YOUR_ORG_ID -p YOUR_PROJECT_ID -ni
 catalyst deploy --only functions:form_backend
 ```
 
-Keep the existing `catalyst.json` if `init` asks. The deploy prints the address of the function.
+Check afterwards that the content of `catalyst.json` is unchanged. The deploy prints the address of the function.
 
 Copy a page from `examples/` to your site, or change your own form:
 
