@@ -202,6 +202,10 @@ The function adds one to a counter and then compares the number that came back. 
 
 If you need file uploads, a form designer, approvals or answers that start a workflow, use a form product such as Zoho Forms.
 
+## Limits of Catalyst
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
+
 ## Related examples
 
 - [catalyst-cron-heartbeat](https://github.com/srinathpasupathi/catalyst-cron-heartbeat): get an alert when a scheduled job did not run
