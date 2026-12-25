@@ -1,0 +1,15 @@
+{
+  "deployment": {
+    "name": "form_backend",
+    "stack": "node24",
+    "type": "advancedio",
+    "env_variables": {
+      "OWNER_KEY": "replace-me",
+      "MAIL_FROM": "replace-me",
+      "MAIL_TO": "replace-me"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}

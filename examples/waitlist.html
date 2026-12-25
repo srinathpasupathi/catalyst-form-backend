@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waitlist</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body { font: 1rem/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 32rem; padding: 1.5rem 1rem; }
+    label { display: block; font-weight: 600; margin-top: 1rem; }
+    input, textarea, button { font: inherit; margin-top: .25rem; padding: .6rem; width: 100%; }
+    button { margin-top: 1.25rem; }
+    /* Hidden from people, but not with display: none, which some bots look for. */
+    .trap { height: 1px; left: -9999px; overflow: hidden; position: absolute; width: 1px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Join the waitlist</h1>
+    <!-- Replace YOUR_FUNCTION_URL. The form also works without the script. -->
+    <form id="waitlist" method="post" action="YOUR_FUNCTION_URL/forms/waitlist">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+
+      <label for="company">Company (optional)</label>
+      <input id="company" name="company" autocomplete="organization" maxlength="100">
+
+      <div class="trap" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <button>Join</button>
+    </form>
+    <p id="status" role="status"></p>
+  </main>
+  <script>
+    const form = document.getElementById('waitlist');
+    const status = document.getElementById('status');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = form.querySelector('button');
+      button.disabled = true;
+      status.textContent = 'Sending';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const answer = await res.json();
+        const details = Object.values(answer.fields || {}).join('. ');
+        status.textContent = answer.ok ? 'Thank you. You are on the list.' : answer.message + (details ? ': ' + details : '');
+        if (answer.ok) form.reset();
+      } catch {
+        status.textContent = 'This did not work. Please try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

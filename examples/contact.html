@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body { font: 1rem/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 32rem; padding: 1.5rem 1rem; }
+    label { display: block; font-weight: 600; margin-top: 1rem; }
+    input, textarea, button { font: inherit; margin-top: .25rem; padding: .6rem; width: 100%; }
+    button { margin-top: 1.25rem; }
+    /* Hidden from people, but not with display: none, which some bots look for. */
+    .trap { height: 1px; left: -9999px; overflow: hidden; position: absolute; width: 1px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Contact</h1>
+    <!-- No JavaScript. Replace YOUR_FUNCTION_URL. -->
+    <form method="post" action="YOUR_FUNCTION_URL/forms/contact">
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" maxlength="100" required>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" maxlength="5000" required></textarea>
+
+      <div class="trap" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <button>Send</button>
+    </form>
+  </main>
+</body>
+</html>
